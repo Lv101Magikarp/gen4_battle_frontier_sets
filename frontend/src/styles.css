@@ -1466,7 +1466,7 @@ input, select, button {
 }
 .calc__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
 }
 .calc-pins {
@@ -1670,9 +1670,6 @@ input, select, button {
   font-weight: 600;
   color: var(--text);
 }
-.calc-field__item--stage {
-  min-width: 84px;
-}
 
 .calc-side__cond {
   border-top: 1px solid var(--border);
@@ -1688,7 +1685,6 @@ input, select, button {
   gap: 6px 12px;
 }
 .calc-hp {
-  min-width: 0;
   font-size: 13px;
 }
 .calc-hp input[type="range"] {
@@ -1702,13 +1698,13 @@ input, select, button {
 }
 .calc-side__stages {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
 
 .calc-matchups {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
 }
 .calc-matchup__title {
@@ -1864,10 +1860,13 @@ input, select, button {
   margin: 0;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 860px) {
+  .calc {
+    padding: 16px 12px 32px;
+  }
   .calc__grid,
   .calc-matchups,
   .calc-result {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
